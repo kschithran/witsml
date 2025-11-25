@@ -668,6 +668,45 @@ export default function DashboardPage() {
               </LineChart>
             </ResponsiveContainer>
           </ChartPanel>
+
+          <ChartPanel title="Weight on Bit" unit="klbs" color="#a855f7">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={displayData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="#334155"
+                  opacity={0.3}
+                />
+                <XAxis
+                  dataKey="time_hms"
+                  stroke="#94a3b8"
+                  tick={{ fontSize: 10 }}
+                  tickFormatter={(v) => v.substring(0, 5)}
+                />
+                <YAxis
+                  stroke="#94a3b8"
+                  tick={{ fontSize: 10 }}
+                  domain={[0, 300]}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#0f172a",
+                    border: "1px solid #a855f7",
+                    borderRadius: 8,
+                    fontSize: 11,
+                  }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="wob"
+                  stroke="#a855f7"
+                  strokeWidth={2}
+                  dot={false}
+                  isAnimationActive={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </ChartPanel>
           <ChartPanel title="Torque" unit="klb-ft" color="#ef4444">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={displayData}>
@@ -858,44 +897,7 @@ export default function DashboardPage() {
               </LineChart>
             </ResponsiveContainer>
           </ChartPanel>
-          <ChartPanel title="Weight on Bit" unit="klbs" color="#a855f7">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={displayData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="#334155"
-                  opacity={0.3}
-                />
-                <XAxis
-                  dataKey="time_hms"
-                  stroke="#94a3b8"
-                  tick={{ fontSize: 10 }}
-                  tickFormatter={(v) => v.substring(0, 5)}
-                />
-                <YAxis
-                  stroke="#94a3b8"
-                  tick={{ fontSize: 10 }}
-                  domain={[0, 300]}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#0f172a",
-                    border: "1px solid #a855f7",
-                    borderRadius: 8,
-                    fontSize: 11,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="wob"
-                  stroke="#a855f7"
-                  strokeWidth={2}
-                  dot={false}
-                  isAnimationActive={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </ChartPanel>
+          
           <ChartPanel title="Hookload" unit="klbs" color="#6366f1">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={displayData}>
